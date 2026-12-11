@@ -30,6 +30,12 @@ export default function App() {
       const url = `/api/map-data?minLng=${minLng}&minLat=${minLat}&maxLng=${maxLng}&maxLat=${maxLat}`;
       const response = await fetch(url);
       
+      if (response.status === 401) {
+        // Sessão expirada: volta para a tela de login
+        window.dispatchEvent(new Event('iptus:unauthorized'));
+        return;
+      }
+
       if (response.status === 503) {
         setDataReady(false);
         // Retry after a few seconds
