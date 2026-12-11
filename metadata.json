@@ -1,0 +1,8 @@
+{
+  "name": "GIS Viewer",
+  "description": "Web GIS visualizer for shapefiles with custom symbology, satellite basemap, popups, and spatial/attribute search.",
+  "requestFramePermissions": [
+    "geolocation"
+  ],
+  "majorCapabilities": []
+}
