@@ -4,10 +4,21 @@ import path from "path";
 import fs from "fs";
 import shp from "shpjs";
 import * as turf from "@turf/turf";
+import { registerAuth, requireAuth } from "./auth.ts";
 
 async function startServer() {
   const app = express();
   const PORT = Number(process.env.PORT) || 3000;
+
+  // Atrás do proxy do Render/Cloudflare: necessário para IP real e cookie Secure.
+  app.set("trust proxy", 1);
+
+  // Login/logout/sessão
+  registerAuth(app);
+
+  // O arquivo de usuários nunca deve ser servido; os shapefiles só para quem está logado.
+  app.use("/private", (_req, res) => res.status(404).end());
+  app.use(["/data", "/public/data"], requireAuth);
 
   // Cache for the spatial data
   let fullGeoJson: any = null;
@@ -42,7 +53,7 @@ async function startServer() {
   }
 
   // API Route for Bounding Box Strategy
-  app.get("/api/map-data", (req, res) => {
+  app.get("/api/map-data", requireAuth, (req, res) => {
     const { minLng, minLat, maxLng, maxLat } = req.query;
 
     if (!fullGeoJson) {
