@@ -1,0 +1,9 @@
+{
+  "users": [
+    {
+      "username": "Leandro.bezerra",
+      "salt": "7061cf920f06a55bcafe5136c8acb39c",
+      "hash": "76a763b15e61d98dbc9c52bcc5784eb4382159ea20cc0fad02827f85817ba54e910714633ffc38c246451fdfbdb29b2391746977c53feffee95ec8890bd132d6"
+    }
+  ]
+}
