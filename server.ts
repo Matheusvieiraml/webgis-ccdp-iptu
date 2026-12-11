@@ -7,7 +7,7 @@ import * as turf from "@turf/turf";
 
 async function startServer() {
   const app = express();
-  const PORT = 3000;
+  const PORT = Number(process.env.PORT) || 3000;
 
   // Cache for the spatial data
   let fullGeoJson: any = null;
