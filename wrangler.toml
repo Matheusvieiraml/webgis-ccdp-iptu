@@ -1,0 +1,12 @@
+name = "webgis-ccdp-iptu"
+compatibility_date = "2026-12-17"
+pages_build_output_dir = "dist"
+
+[vars]
+# As variáveis globais podem ser configuradas via painel Cloudflare ou arquivo .env
+SESSION_SECRET = "substitua_por_uma_chave_segura_no_painel_do_cloudflare"
+
+# Configuração de armazenamento R2 caso decida subir os dados otimizados para o bucket
+[[r2_buckets]]
+binding = "MAP_DATA_BUCKET"
+bucket_name = "webgis-map-data"
